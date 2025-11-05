@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>睡蓮 塔羅花語抽卡</title>
+
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f0f8ff; margin: 0; padding: 20px; }
+    h1 { color: #d85ed6; }
+    .btn { padding: 10px 20px; margin: 10px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; }
+    .card { margin-top: 30px; border: 2px solid #d8b4e2; border-radius: 10px; display: inline-block; padding: 20px; }
+    .card img { width: 245px; height: 360px; }
+    .result { margin-top: 20px; font-size: 20px; color: #333; }
+  </style>
+
+  
+</head>
+<body>
+  <h1>睡蓮 塔羅花語抽卡</h1>
+
+<button class="btn" onclick="drawCard()">抽卡</button>
+
+<div id="cardResult" class="card" style="display:none;">
+  <img id="cardImage" src="" alt="卡片" />
+  <p id="cardName"></p>
+  <p id="cardMeaning"></p>
+</div>
+
+  <script>
+    function drawCard() {
+    const cards = [
+      {name: '睡蓮 幸運指數5星', image: 'https://i.postimg.cc/3RC6QfDW/card-20251021-03-02.png', meaning: '心境平和，運勢亨通'},
+      {name: '睡蓮 幸運指數4星', image: 'https://i.postimg.cc/jqc989bc/card-20251021-03-06.png', meaning: '心境清明，順應自然'},
+      {name: '睡蓮 幸運指數3星', image: 'https://i.postimg.cc/Hkchkky1/card-20251021-03-10.png', meaning: '保持平和，迎接每個挑戰'}
+    ];
+
+    // 隨機選擇卡片
+    const randomCard = cards[Math.floor(Math.random() * cards.length)];
+
+    // 顯示卡片圖片與內容
+    document.getElementById('cardImage').src = randomCard.image;
+    document.getElementById('cardName').innerText = randomCard.name;
+    document.getElementById('cardMeaning').innerText = randomCard.meaning;
+
+    // 顯示結果
+    document.getElementById('cardResult').style.display = 'block';
+  }
+  </script>
+</body>
+</html>
